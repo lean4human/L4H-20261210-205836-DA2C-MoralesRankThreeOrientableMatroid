@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-205836-DA2C-MoralesRankThreeOrientableMatroid",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite orientable matroid $M$ of rank $3$ that is linearly representable over some finite field and has no linear representation over any field of characteristic $0$?",
+          "title": "A rank-three orientable matroid with no characteristic-zero representation",
+          "value": "A positive answer puts the failure of characteristic-zero representability in rank three, where representations are planar point configurations and orientability imposes the rank-three chirotope conditions."
+        },
+        "zh": {
+          "statement": "是否存在一个有限的秩 $3$ 可定向拟阵 $M$，它能在某个有限域上线性表示，且在每个特征为 $0$ 的域上都无法线性表示？",
+          "title": "无法在特征零域上表示的秩三可定向拟阵",
+          "value": "肯定答案将特征零不可表示现象推进到秩三。此时表示可用射影平面上的点配置描述，可定向性由秩三手征函数条件刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santiago Morales"
+        ],
+        "locator": "Orientable matroids representable only in characteristic p, arXiv:2612.14131v1, Section 5, Question 5.1, second sentence, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Santiago Morales posed the rank-three question and proved the all-primes existence theorem without a rank-three conclusion. The fixed Trureturing archive records a nineteen-element rank-three construction in characteristic 103.",
+        "revision": "e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
+        "sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10"
+      },
+      "state": "preparing",
+      "target_digest": "431cb2cea1808e2542674802a0e4ab86e32c91a1b58acadf00b124a9c325cd9e"
+    }
+  }
 }
