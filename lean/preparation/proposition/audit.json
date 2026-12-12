@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A rank of three forces a basis with three elements, so the ground set has at least three distinct elements. There is no stipulated size above that necessary bound.",
+      "clause": "finite-ground-and-rank",
+      "conclusion": "The target asks for existence of one finite matroid of rank exactly three that satisfies the orientation and both field conditions.",
+      "definitions": "The equality with the universal set makes the entire finite indexing type the ground set. The extended matroid rank is required to equal the finite cardinal three.",
+      "dependencies": "The target uses the Mathlib definitions of a matroid, its ground set and its extended rank. A finite ground set may be indexed by the natural numbers below its cardinality.",
+      "hypotheses": "Morales defines matroids on finite ground sets in Definition 2.1. The second sentence of Question 5.1 specifies rank three and inherits orientability and both representation requirements.",
+      "nonvacuity": "The existence quantifier requires an actual matroid and a rank certificate. The empty and lower rank matroids cannot witness the claim.",
+      "quantifiers": "The existential choices are a natural number and a single matroid on the finite type indexed by that number. Every subsequent conjunct applies to this same matroid.",
+      "scope_and_credit": "Santiago Morales asks the rank three existence subquestion in the second sentence of Question 5.1. The immediately preceding sentence asks for the unrestricted minimum size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset, singletons and subsets containing different elements assigned equal vectors are all tested. Keeping the family indexed preserves the distinction between equal vectors at different elements.",
+      "clause": "linear-representation",
+      "conclusion": "The biconditional preserves the full independence pattern and hence also the dependence pattern for the same ground set.",
+      "definitions": "Each element is assigned a vector. A subset is independent in the matroid exactly when the corresponding indexed vector family is linearly independent over the given field.",
+      "dependencies": "The representation predicate uses Mathlib matroid independence and linear independence of a family indexed by a set.",
+      "hypotheses": "The field, additive commutative group and module supply the vector space structure. The subset guard selects only the matroid ground set, which the target sets equal to the entire indexing type.",
+      "nonvacuity": "The full ground set and every subset satisfy the guard in the target. In particular any basis has to map to an independent triple.",
+      "quantifiers": "For each candidate field, vector space and indexed family, the predicate quantifies over every subset of the assigned ground set.",
+      "scope_and_credit": "This is Morales’s linear representation definition in Section 1, with finite matroid independence as in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When an adjacent pair of entries repeats, the value equals its own negative and hence equals zero over the integers. The swap laws give the same result for repetition in the first and third entries.",
+      "clause": "chirotope-signs-and-alternation",
+      "conclusion": "The first four conjuncts of the chirotope predicate express the rank three instance of the nonzero alternating sign map in Definition 2.2.",
+      "definitions": "The range guard restricts the values to minus one, zero and one. Negation under the two adjacent transpositions gives the sign under every permutation of three entries.",
+      "dependencies": "Only integer equality, negation and two adjacent transpositions are needed for these sign conditions.",
+      "hypotheses": "The matroid has rank three on the full finite ground set. The integer codomain provides the usual signs and their negation.",
+      "nonvacuity": "The nonzero triple witness rules out the identically zero function, which alone would satisfy the sign range and all swap constraints.",
+      "quantifiers": "The outer target chooses one integer valued map on ordered triples. Its sign range and both swap laws hold for every triple, and one triple must have nonzero sign.",
+      "scope_and_credit": "Morales states the chirotope axioms in Definition 2.2. These conjuncts specialize the sign range and part one to rank three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries are excluded through injectivity. Triples with distinct entries whose underlying set is dependent have sign zero.",
+      "clause": "chirotope-basis-support",
+      "conclusion": "A triple has nonzero sign exactly when it orders a basis. Each basis occurs in the support in every ordering and each supported triple gives a basis.",
+      "definitions": "Injectivity means that the triple entries are pairwise distinct. The range forgets their order and is tested using the basis predicate of the same matroid.",
+      "dependencies": "The predicate uses finite tuples, injectivity, set range and the Mathlib basis predicate. The rank requirement relates three element ranges to all bases.",
+      "hypotheses": "Rank three guarantees that every basis has three elements and can be listed by an injective triple. Full ground guarantees each such listing uses admissible elements.",
+      "nonvacuity": "Rank three supplies at least one basis. The support equivalence gives nonzero values on all orderings of such a basis.",
+      "quantifiers": "For every ordered triple of ground elements, the condition compares the sign on that triple with distinctness and the basis status of its range.",
+      "scope_and_credit": "The equivalence specializes the underlying matroid condition in part two of Morales’s Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated indices remain within the universal quantifier. The zero branch permits degenerate products, and the mixed sign branch permits a third product to be zero.",
+      "clause": "grassmann-pluecker-signs",
+      "conclusion": "Either the three products are all zero or some product equals one and some product equals minus one. This is the three term sign relation of Definition 2.2.",
+      "definitions": "The three products pair the final four positions in the order prescribed by the paper. The middle product has a leading minus sign.",
+      "dependencies": "The target computes the three integer products with the common first coordinate supplied by partial application of the sign function.",
+      "hypotheses": "The sign range ensures that each product and the negated product take values among minus one, zero and one. The common prefix has length one because the rank is three.",
+      "nonvacuity": "The nonzero sign and basis support conditions bind this relation to an orientation of the witness matroid. The mixed sign branch excludes a list with only zeros and one nonzero sign.",
+      "quantifiers": "The last chirotope conjunct tests every ordered choice of five ground elements with the first element shared by both factors of every product.",
+      "scope_and_credit": "Morales’s Definition 2.2 part three supplies the relation. The explicit all zero or both signs alternatives preserve his formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite field type can be reindexed at the small universe by its finite cardinality. The target allows finite extensions as well as prime fields.",
+      "clause": "finite-field-witness",
+      "conclusion": "The finite field and its vector family witness representability of the same orientable matroid used in the outer existence statement.",
+      "definitions": "The vector space of three coordinates over the field gives a representation when the indexed family satisfies the independence equivalence on every ground subset.",
+      "dependencies": "The formal condition uses Mathlib fields, finiteness and linear independence. The rank argument justifies the three coordinate space in the frozen assumptions.",
+      "hypotheses": "For a represented rank three matroid, three vectors indexed by a basis are independent and span all representing vectors. Taking coordinates in that span yields the chosen ambient space.",
+      "nonvacuity": "The conjunction requires a field structure, a finiteness proof and a representation. An empty field type cannot supply a field structure.",
+      "quantifiers": "There exist a type equipped with a field structure and a vector family for the already chosen matroid. The field type must be finite.",
+      "scope_and_credit": "The first sentence of Question 5.1 supplies finite field representability to the second. The fixed Trureturing existence theorem furnishes a witness over the prime field of size one hundred and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified vector space has arbitrary dimension. The implication permits other positive characteristics if they happen to represent a witness.",
+      "clause": "exclude-characteristic-zero",
+      "conclusion": "There can be no linear representation of the witness over any field of characteristic zero. The outer theorem would answer the rank three existence question affirmatively.",
+      "definitions": "The Lean ring characteristic of a field is zero precisely in characteristic zero. The implication from representation expresses the exclusion of every characteristic zero representation.",
+      "dependencies": "This uses the frozen representation predicate and Mathlib ring characteristic. The field and vector space universe levels are parameters of the target.",
+      "hypotheses": "The obstruction concerns the same matroid as the finite field witness. The independence equivalence is the premise for applying the characteristic conclusion.",
+      "nonvacuity": "The separate finite field clause guarantees representability somewhere. The exclusion of characteristic zero therefore does not follow from having no representations at all.",
+      "quantifiers": "For every field, every vector space over it and every family indexed by the chosen ground set, an actual representation implies that the field characteristic is nonzero.",
+      "scope_and_credit": "Morales asks for exclusion of characteristic zero. Trureturing’s fixed theorem proves the stronger obstruction forcing a specific prime characteristic for its particular witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d11f2ae09b230d758d8ff1b6ed2c7003c7544a00dfd0c258bca64f216f2f2ee7",
+  "repository": "lean4human/L4H-20261210-205836-DA2C-MoralesRankThreeOrientableMatroid",
+  "reviewer_operation": "site-review-IVToXx3MIa_SBca9Alhvej_1GkPOZKPaMwVfYrpVi1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The rank three question refers back to the orientable matroid in the previous sentence, which is representable over a finite field and has no characteristic zero representation. All properties apply to a single finite matroid. The target spells out each chirotope axiom from Definition Two point Two, and the representation predicate agrees with Section One. Passing to the span of the representing vectors permits three coordinates for the finite field witness. The ordinary existential claim includes the complete second sentence, whose scope is independent of determining the unrestricted minimum in the first sentence.",
+  "source_digest": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10",
+  "target_id": "proposition"
+}
