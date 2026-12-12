@@ -24,6 +24,30 @@
           "value": "肯定答案将特征零不可表示现象推进到秩三。此时表示可用射影平面上的点配置描述，可定向性由秩三手征函数条件刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank three excludes smaller ground sizes. Repeated ground elements in ordered tuples and all ground subsets remain subject to the definitions. The obstruction includes every characteristic zero field.",
+        "correspondence": {
+          "conclusion": "There is such a matroid and every linear representation of it is over a field of nonzero characteristic.",
+          "correspondence": "The finite indexing type represents the ground set, the basis support and sign relations give orientability, and the two field conditions preserve the existential and universal directions of the source.",
+          "definitions": "Section One gives linear representation. Definitions Two point One and Two point Two give the ground set, matroid rank, bases and the chirotope sign conditions.",
+          "hypotheses": "The same finite rank three matroid must carry a compatible chirotope and have a linear representation over at least one finite field.",
+          "reviewer": "site-review-IVToXx3MIa_SBca9Alhvej_1GkPOZKPaMwVfYrpVi1Y",
+          "scope": "The target covers the independent rank three existence question. The minimum size, the classification of exact characteristic sets and the algebraic representation question are distinct questions in the same paper.",
+          "source_statement": "The second sentence of Question Five point One on page eleven of the first arXiv version asks if there exists a rank three example of the kind described immediately before it."
+        },
+        "dependencies": "The target imports Mathlib for matroid rank and independence, indexed linear independence and field characteristic. The fixed Trureturing solution provides a witness for the proposition.",
+        "domains": "Finite matroids with their full ground set, sign functions on ordered ground triples, finite fields for the witness and general fields and vector spaces for the obstruction.",
+        "evidence": {
+          "audit_sha256": "db25d42fc23f76f718f2ff6552047bf5d78d062087be14e3325db5ef33a54d7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d11f2ae09b230d758d8ff1b6ed2c7003c7544a00dfd0c258bca64f216f2f2ee7"
+        },
+        "nonvacuity": "The sign map has a nonzero value and the matroid has a finite field representation. The separate representation witness prevents the obstruction from holding merely for lack of any representation.",
+        "preparer": "site-publication-e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
+        "reviewer": "site-review-IVToXx3MIa_SBca9Alhvej_1GkPOZKPaMwVfYrpVi1Y",
+        "source_sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10",
+        "target_digest": "431cb2cea1808e2542674802a0e4ab86e32c91a1b58acadf00b124a9c325cd9e"
+      },
       "source": {
         "authors": [
           "Santiago Morales"
@@ -34,7 +58,7 @@
         "revision": "e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
         "sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "431cb2cea1808e2542674802a0e4ab86e32c91a1b58acadf00b124a9c325cd9e"
     }
   }
