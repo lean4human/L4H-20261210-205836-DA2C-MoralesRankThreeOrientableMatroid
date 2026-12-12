@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite orientable matroid $M$ of rank $3$ that is linearly representable over some finite field and has no linear representation over any field of characteristic $0$?",
+      "id": "finite-ground-and-rank",
+      "lean_fragment": "  ∃ (n : ℕ) (M : Matroid (Fin n)),\n    M.E = Set.univ ∧ M.eRank = 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E$ for the finite ground set. A representation over a field $K$ assigns vectors $w_e$ in a $K$-vector space so that each subset $I\\subseteq E$ is independent in $M$ exactly when the indexed family $(w_e)_{e\\in I}$ is linearly independent.",
+      "id": "linear-representation",
+      "lean_fragment": "    (K : Type u) [Field K] (V : Type v) [AddCommGroup V] [Module K V]\n    (w : Fin n → V) : Prop :=\n  ∀ I : Set (Fin n), I ⊆ M.E → (M.Indep I ↔ LinearIndepOn K w I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonzero alternating map $\\chi:E^3\\to\\{-1,0,1\\}$",
+      "id": "chirotope-signs-and-alternation",
+      "lean_fragment": "  (∀ a b c, s a b c = -1 ∨ s a b c = 0 ∨ s a b c = 1) ∧\n  (∃ a b c, s a b c ≠ 0) ∧\n  (∀ a b c, s a b c = -s b a c) ∧\n  (∀ a b c, s a b c = -s a c b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a nonzero alternating map $\\chi:E^3\\to\\{-1,0,1\\}$ whose nonzero tuples are exactly the orderings of bases.",
+      "id": "chirotope-basis-support",
+      "lean_fragment": "  (∀ a b c,\n    let t : Fin 3 → Fin n := ![a, b, c]\n    s a b c ≠ 0 ↔ Function.Injective t ∧ M.IsBase (Set.range t)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $a,b,c,d,e\\in E$, the three values\n  $$\\chi(a,b,c)\\chi(a,d,e),\\qquad -\\chi(a,b,d)\\chi(a,c,e),\\qquad \\chi(a,b,e)\\chi(a,c,d)$$\n  are all zero or include both signs.",
+      "id": "grassmann-pluecker-signs",
+      "lean_fragment": "def moralesRankThreeGPValues {E : Type*} (f : E → E → ℤ) (b c d e : E) : Prop :=\n  let x := f b c * f d e\n  let y := -(f b d * f c e)\n  let z := f b e * f c d\n  (x = 0 ∧ y = 0 ∧ z = 0) ∨\n    ((x = 1 ∨ y = 1 ∨ z = 1) ∧ (x = -1 ∨ y = -1 ∨ z = -1))\n\ndef moralesRankThreeChirotope {n : ℕ} (M : Matroid (Fin n))\n    (s : Fin n → Fin n → Fin n → ℤ) : Prop :=\n  (∀ a b c, s a b c = -1 ∨ s a b c = 0 ∨ s a b c = 1) ∧\n  (∃ a b c, s a b c ≠ 0) ∧\n  (∀ a b c, s a b c = -s b a c) ∧\n  (∀ a b c, s a b c = -s a c b) ∧\n  (∀ a b c,\n    let t : Fin 3 → Fin n := ![a, b, c]\n    s a b c ≠ 0 ↔ Function.Injective t ∧ M.IsBase (Set.range t)) ∧\n  (∀ a b c d e, moralesRankThreeGPValues (s a) b c d e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "linearly representable over some finite field",
+      "id": "finite-field-witness",
+      "lean_fragment": "def moralesRankThreeRepresentableOverFiniteField {n : ℕ} (M : Matroid (Fin n)) : Prop :=\n  ∃ (F : Type) (field : Field F), Finite F ∧\n    (letI : Field F := field\n     ∃ w : Fin n → (Fin 3 → F), moralesRankThreeRepresents M F (Fin 3 → F) w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has no linear representation over any field of characteristic $0$",
+      "id": "exclude-characteristic-zero",
+      "lean_fragment": "    (∀ (K : Type u) [Field K] (V : Type v) [AddCommGroup V] [Module K V]\n      (w : Fin n → V), moralesRankThreeRepresents M K V w → ringChar K ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes orientability by a rank three chirotope, requires one finite field representation and excludes every characteristic zero linear representation of the same matroid.",
+      "credit": "Santiago Morales posed the rank three question and proved an all primes construction in larger ranks. The fixed Trureturing theorem supplies a nineteen element rank three witness representable only in characteristic one hundred and three.",
+      "motivation": "Can a finite orientable matroid have rank three, admit a linear representation over a finite field, and fail to admit one over every field of characteristic zero? The question asks how early in rank that obstruction can occur.",
+      "statement": "Does there exist a finite orientable matroid $M$ of rank $3$ that is linearly representable over some finite field and has no linear representation over any field of characteristic $0$?",
+      "title": "A rank-three orientable matroid with no characteristic-zero representation"
+    },
+    "zh": {
+      "contribution": "Lean 目标用秩三手征函数表达可定向性，要求同一个拟阵在某个有限域上线性可表示，并排除它在任何特征零域上的线性表示。",
+      "credit": "Santiago Morales 提出秩三存在性问题，并证明任意素特征下较高秩的对应构造。Trureturing 的固定定理给出一个十九元素的秩三见证，只能在线性表示域的特征为一百零三时得到表示。",
+      "motivation": "一个有限的秩三可定向拟阵能否在某个有限域上线性表示，同时在所有特征零的域上都无法线性表示？此问考察这种特征障碍能否出现在秩三。",
+      "statement": "是否存在一个有限的秩 $3$ 可定向拟阵 $M$，它能在某个有限域上线性表示，且在每个特征为 $0$ 的域上都无法线性表示？",
+      "title": "无法在特征零域上表示的秩三可定向拟阵"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-205836-DA2C-MoralesRankThreeOrientableMatroid",
+  "review_scope": {
+    "boundary_cases": "Rank three excludes smaller ground sizes. Repeated ground elements in ordered tuples and all ground subsets remain subject to the definitions. The obstruction includes every characteristic zero field.",
+    "correspondence": {
+      "conclusion": "There is such a matroid and every linear representation of it is over a field of nonzero characteristic.",
+      "correspondence": "The finite indexing type represents the ground set, the basis support and sign relations give orientability, and the two field conditions preserve the existential and universal directions of the source.",
+      "definitions": "Section One gives linear representation. Definitions Two point One and Two point Two give the ground set, matroid rank, bases and the chirotope sign conditions.",
+      "hypotheses": "The same finite rank three matroid must carry a compatible chirotope and have a linear representation over at least one finite field.",
+      "reviewer": "site-review-IVToXx3MIa_SBca9Alhvej_1GkPOZKPaMwVfYrpVi1Y",
+      "scope": "The target covers the independent rank three existence question. The minimum size, the classification of exact characteristic sets and the algebraic representation question are distinct questions in the same paper.",
+      "source_statement": "The second sentence of Question Five point One on page eleven of the first arXiv version asks if there exists a rank three example of the kind described immediately before it."
+    },
+    "dependencies": "The target imports Mathlib for matroid rank and independence, indexed linear independence and field characteristic. The fixed Trureturing solution provides a witness for the proposition.",
+    "domains": "Finite matroids with their full ground set, sign functions on ordered ground triples, finite fields for the witness and general fields and vector spaces for the obstruction.",
+    "nonvacuity": "The sign map has a nonzero value and the matroid has a finite field representation. The separate representation witness prevents the obstruction from holding merely for lack of any representation.",
+    "preparer": "site-publication-e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
+    "reviewer": "site-review-IVToXx3MIa_SBca9Alhvej_1GkPOZKPaMwVfYrpVi1Y",
+    "source_sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10",
+    "target_digest": "431cb2cea1808e2542674802a0e4ab86e32c91a1b58acadf00b124a9c325cd9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Morales"
+    ],
+    "locator": "Orientable matroids representable only in characteristic p, arXiv:2612.14131v1, Section 5, Question 5.1, second sentence, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Santiago Morales posed the rank-three question and proved the all-primes existence theorem without a rank-three conclusion. The fixed Trureturing archive records a nineteen-element rank-three construction in characteristic 103.",
+    "revision": "e57a020fb05b24c84b9d78b185d0a80c74c6d2a3",
+    "sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10"
+  },
+  "source_digest": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10",
+  "sources": {
+    "README.md": {
+      "sha256": "b86dfc8c083acf7bdb7b7efe109ad20a344f2d17fa63a890b4373e93e18e5c10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\ndef moralesRankThreeGPValues {E : Type*} (f : E → E → ℤ) (b c d e : E) : Prop :=\n  let x := f b c * f d e\n  let y := -(f b d * f c e)\n  let z := f b e * f c d\n  (x = 0 ∧ y = 0 ∧ z = 0) ∨\n    ((x = 1 ∨ y = 1 ∨ z = 1) ∧ (x = -1 ∨ y = -1 ∨ z = -1))\n\ndef moralesRankThreeChirotope {n : ℕ} (M : Matroid (Fin n))\n    (s : Fin n → Fin n → Fin n → ℤ) : Prop :=\n  (∀ a b c, s a b c = -1 ∨ s a b c = 0 ∨ s a b c = 1) ∧\n  (∃ a b c, s a b c ≠ 0) ∧\n  (∀ a b c, s a b c = -s b a c) ∧\n  (∀ a b c, s a b c = -s a c b) ∧\n  (∀ a b c,\n    let t : Fin 3 → Fin n := ![a, b, c]\n    s a b c ≠ 0 ↔ Function.Injective t ∧ M.IsBase (Set.range t)) ∧\n  (∀ a b c d e, moralesRankThreeGPValues (s a) b c d e)\n\ndef moralesRankThreeRepresents {n : ℕ} (M : Matroid (Fin n))\n    (K : Type u) [Field K] (V : Type v) [AddCommGroup V] [Module K V]\n    (w : Fin n → V) : Prop :=\n  ∀ I : Set (Fin n), I ⊆ M.E → (M.Indep I ↔ LinearIndepOn K w I)\n\ndef moralesRankThreeRepresentableOverFiniteField {n : ℕ} (M : Matroid (Fin n)) : Prop :=\n  ∃ (F : Type) (field : Field F), Finite F ∧\n    (letI : Field F := field\n     ∃ w : Fin n → (Fin 3 → F), moralesRankThreeRepresents M F (Fin 3 → F) w)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (M : Matroid (Fin n)),\n    M.E = Set.univ ∧ M.eRank = 3 ∧\n    (∃ s : Fin n → Fin n → Fin n → ℤ, moralesRankThreeChirotope M s) ∧\n    moralesRankThreeRepresentableOverFiniteField M ∧\n    (∀ (K : Type u) [Field K] (V : Type v) [AddCommGroup V] [Module K V]\n      (w : Fin n → V), moralesRankThreeRepresents M K V w → ringChar K ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "431cb2cea1808e2542674802a0e4ab86e32c91a1b58acadf00b124a9c325cd9e"
+  },
+  "target_id": "proposition"
+}
